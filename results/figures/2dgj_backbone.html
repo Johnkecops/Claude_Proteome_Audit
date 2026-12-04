@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ebh giant adhesin (EbhA) (2DGJ, chain A)</title>
+<style>
+body{font:14px/1.6 system-ui,sans-serif;margin:0;padding:24px;background:#fff;color:#2C2C2A}
+h1{font-size:18px;font-weight:500;margin:0 0 4px}
+p.sub{color:#5F5E5A;margin:0 0 16px;font-size:13px}
+canvas{width:100%;height:440px;display:block;border:1px solid #D3D1C7;border-radius:12px;
+ cursor:grab;touch-action:none;max-width:880px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#5F5E5A;margin-bottom:8px;
+ align-items:center;max-width:880px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+button{font:inherit;padding:4px 10px;border:1px solid #B4B2A9;border-radius:8px;
+ background:transparent;cursor:pointer}
+#info{font-size:13px;color:#5F5E5A;min-height:20px;margin-top:8px;max-width:880px}
+</style></head><body>
+<h1>Ebh giant adhesin (EbhA) (2DGJ, chain A)</h1>
+<p class="sub">X-Ray Diffraction, resolution. 2.35 angstroms.. 246 C-alpha atoms.</p>
+<div class="legend">
+<span><span class="dot" style="background:#1D9E75"></span>Beta strand</span>
+<span><span class="dot" style="background:#D85A30"></span>Alpha helix</span>
+<span><span class="dot" style="background:#888780"></span>Loop</span>
+<span id="gapnote"></span>
+<span style="flex:1"></span><button id="spin">Pause rotation</button>
+</div>
+<canvas id="cv"></canvas>
+<p id="info">Drag to rotate. Hover a residue to identify it.</p>
+<script id="rec" type="application/json">{"pdb_id": "2DGJ", "chain": "A", "title": "Crystal structure of EbhA (756-1003 domain) from Staphylococcus aureus", "method": "X-RAY DIFFRACTION", "resolution": "RESOLUTION. 2.35 ANGSTROMS.", "dbref": ["2DGJ A 2 249 UNP Q931R6 Q931R6_STAAM 756 1003"], "protein": "Ebh giant adhesin (EbhA)", "uniprot": "Q931R6", "uniprot_offset": 754, "uniprot_range": [756, 1003], "full_length": null, "full_length_source": "not verified in this session", "n_ca": 246, "resnum_segments": [[2, 47], [53, 252]], "sequence": "AMGQLQHGIDDENATKQTQKYRDAEQSKKTAYDQAVAAAKAILNKQDKAAVDRALQQVTSTKDALNGDAKLAEAKAAARQNLGTLNHITNAQRTALEGQINQATTVDGVNTVKTNANTLDGAMNSLQGAINDKDATLRNQNYLDADESKRNAYTQAVTAAEGILNKQTGGNTSKADVDNALNAVTRAKAALNGAENLRNAKTSATNTINGLPNLTQLQKDNLKHQVEQAQNVVGVNGVKDKGNLEH", "helices": [[2, 24], [26, 47], [54, 89], [95, 109], [111, 136], [138, 150], [152, 171], [179, 195], [198, 216], [221, 235], [237, 251]], "strands": [], "ca_xyz": "36.8,30.4,-3.8;36.3,31.5,-7.4;38.7,28.8,-8.4;37.0,26.0,-6.4;33.8,26.7,-8.3;35.6,26.6,-11.6;37.0,23.3,-10.4;33.5,21.9,-9.7;32.6,22.8,-13.3;35.8,21.3,-14.8;35.2,18.0,-12.9;31.7,17.6,-14.3;32.5,15.3,-17.3;34.9,13.3,-15.2;32.4,12.9,-12.3;29.8,11.8,-14.8;32.0,9.1,-16.2;32.3,7.5,-12.7;30.2,4.6,-11.4;29.5,6.7,-8.3;27.4,9.1,-10.6;26.3,6.5,-13.2;24.4,4.2,-10.8;23.4,6.9,-8.3;19.6,7.5,-7.9;18.1,9.6,-10.7;17.2,12.5,-8.4;20.8,12.7,-7.1;22.3,12.6,-10.6;19.9,15.4,-11.6;20.5,17.5,-8.6;24.3,17.4,-9.3;23.8,18.1,-12.9;21.6,21.1,-12.1;24.1,22.4,-9.6;26.8,22.4,-12.3;24.6,24.2,-14.8;23.8,26.7,-12.1;27.5,27.1,-11.3;28.4,27.8,-14.9;25.7,30.6,-15.1;26.7,32.1,-11.8;30.4,32.0,-12.7;29.6,33.7,-16.0;27.9,36.6,-14.3;31.1,37.5,-12.6;27.8,38.1,-4.6;30.9,36.3,-3.8;28.5,34.7,-1.4;26.7,33.7,-4.6;29.8,32.0,-5.8;30.2,30.1,-2.5;26.5,29.0,-2.4;27.0,27.7,-5.9;30.2,25.9,-4.9;28.5,24.5,-1.8;25.7,23.1,-3.9;28.1,21.5,-6.4;30.1,19.9,-3.6;27.0,18.8,-1.7;25.1,17.2,-4.6;28.3,15.5,-5.7;29.1,14.0,-2.4;25.4,12.9,-2.3;25.9,10.7,-5.4;25.4,7.2,-4.1;26.2,5.0,-7.0;28.9,3.2,-5.0;26.4,2.6,-2.2;24.0,1.1,-4.8;26.8,-1.1,-6.1;27.4,-2.6,-2.6;23.7,-3.2,-2.3;23.5,-4.9,-5.7;26.4,-7.1,-4.9;24.8,-8.0,-1.5;21.6,-8.9,-3.4;23.6,-11.1,-5.8;25.4,-12.9,-3.1;22.1,-13.6,-1.3;20.6,-14.9,-4.5;23.8,-17.0,-5.3;23.4,-18.9,-2.1;20.0,-20.2,-3.1;21.3,-22.0,-6.2;21.4,-25.6,-5.0;22.7,-27.1,-8.3;25.9,-25.3,-9.3;29.2,-26.9,-8.3;31.5,-25.3,-5.7;33.8,-24.3,-8.5;31.0,-22.6,-10.4;29.8,-20.9,-7.1;33.2,-19.4,-6.3;33.6,-18.2,-9.9;30.2,-16.5,-9.7;31.1,-15.2,-6.3;34.3,-13.8,-7.8;32.6,-12.2,-10.7;30.2,-10.6,-8.2;33.1,-9.2,-6.2;34.8,-8.0,-9.4;31.8,-6.3,-10.9;32.2,-2.5,-11.1;28.6,-1.5,-12.1;25.1,-2.3,-10.9;24.3,-3.6,-14.4;27.4,-5.9,-14.3;26.3,-7.3,-11.0;22.7,-8.0,-12.1;24.2,-9.5,-15.3;26.2,-11.8,-13.1;23.2,-12.6,-11.0;21.3,-13.4,-14.2;24.0,-15.8,-15.6;24.1,-17.5,-12.2;20.4,-18.3,-12.3;20.6,-19.5,-15.9;23.6,-21.7,-15.2;21.9,-23.2,-12.1;18.8,-23.7,-14.2;20.8,-25.7,-16.8;22.5,-27.7,-14.1;19.1,-28.5,-12.7;18.0,-29.7,-16.1;21.1,-31.9,-16.5;20.5,-33.3,-13.0;16.9,-34.2,-13.9;17.9,-35.8,-17.2;19.9,-38.4,-15.3;17.8,-38.9,-12.1;16.4,-42.1,-13.7;20.0,-43.4,-14.4;20.0,-46.5,-12.4;16.5,-47.6,-13.4;17.2,-47.1,-17.1;20.4,-49.2,-16.8;18.4,-52.1,-15.3;15.7,-51.9,-17.9;15.4,-54.2,-20.9;15.3,-51.2,-23.2;18.8,-50.3,-22.2;20.1,-53.8,-21.7;19.0,-55.1,-25.1;19.9,-51.9,-26.9;22.6,-52.0,-29.5;26.0,-52.1,-27.8;27.0,-48.8,-29.4;23.8,-47.2,-28.1;24.3,-48.6,-24.6;27.8,-47.2,-24.6;26.7,-43.8,-25.8;24.2,-43.5,-22.9;26.7,-44.7,-20.2;29.2,-42.2,-21.6;26.7,-39.3,-21.6;25.6,-39.9,-18.0;29.3,-40.4,-16.9;30.1,-37.0,-18.3;27.0,-35.5,-16.8;27.8,-36.9,-13.4;31.3,-35.4,-13.6;29.9,-32.0,-14.4;27.3,-32.4,-11.6;29.6,-33.4,-8.8;29.5,-30.3,-6.6;32.8,-31.2,-4.8;34.9,-32.0,-7.8;32.9,-30.6,-10.8;34.8,-27.8,-12.5;33.4,-24.3,-13.4;31.6,-25.8,-16.5;30.1,-23.3,-18.8;26.4,-22.9,-19.7;27.1,-24.1,-23.2;28.9,-27.2,-22.0;26.1,-28.0,-19.5;23.7,-27.8,-22.4;25.9,-29.9,-24.5;26.0,-32.5,-21.7;22.2,-32.3,-21.3;21.6,-32.9,-25.0;24.0,-35.8,-24.9;22.0,-37.6,-22.2;18.6,-36.8,-23.8;19.5,-38.0,-27.3;21.5,-41.0,-26.1;18.7,-42.2,-23.8;16.0,-41.7,-26.4;18.2,-43.8,-28.7;18.1,-47.0,-26.6;16.3,-49.5,-28.7;16.2,-52.7,-26.7;12.4,-52.6,-27.0;12.6,-52.6,-30.7;15.4,-55.2,-31.0;13.2,-57.6,-28.9;10.1,-57.1,-31.2;12.3,-57.8,-34.3;14.0,-60.6,-32.5;10.7,-62.3,-31.8;9.5,-61.8,-35.3;12.6,-63.3,-37.1;12.8,-66.1,-34.6;9.1,-67.0,-35.0;9.4,-67.0,-38.8;12.6,-69.0,-38.7;11.0,-71.6,-36.4;8.0,-71.9,-38.6;10.2,-72.8,-41.5;12.4,-75.4,-39.9;12.3,-78.9,-41.5;13.2,-80.9,-38.4;10.2,-79.7,-36.4;6.7,-81.1,-36.2;4.0,-78.5,-36.2;3.1,-78.7,-32.5;6.8,-78.6,-31.7;6.8,-75.3,-33.6;3.8,-74.1,-31.6;5.6,-74.8,-28.3;8.7,-73.0,-29.3;6.8,-70.2,-30.9;4.9,-69.7,-27.6;8.3,-69.8,-25.7;9.4,-67.0,-28.0;6.1,-65.2,-27.3;6.8,-65.3,-23.5;10.5,-64.4,-23.7;11.4,-61.2,-22.0;14.7,-60.3,-23.8;16.7,-61.0,-26.9;19.0,-63.8,-25.6;15.9,-65.4,-24.2;14.3,-65.4,-27.7;17.5,-66.7,-29.4;17.8,-69.4,-26.8;14.5,-70.8,-27.9;15.4,-70.5,-31.6;18.6,-72.4,-31.0;16.7,-75.1,-29.1;14.5,-75.4,-32.2;17.5,-75.8,-34.6;19.0,-78.7,-32.6;15.7,-80.5,-32.1;15.3,-83.8,-33.8", "notes": "Residues 48-52 unmodelled. Construct residues 250-252 are an expression tag. Second copy in the asymmetric unit (chain B) not extracted. Primary citation Tanaka Y et al. Structure 2008;16:488-496, doi:10.1016/j.str.2007.12.018."}</script>
+<script>
+const R=JSON.parse(document.getElementById("rec").textContent);
+const COL={"E": "#1D9E75", "H": "#D85A30", "C": "#888780"};
+const P=R.ca_xyz.split(";").map(s=>s.split(",").map(Number));
+const n=P.length;
+const ctr=[0,1,2].map(k=>P.reduce((a,p)=>a+p[k],0)/n);
+P.forEach(p=>{p[0]-=ctr[0];p[1]-=ctr[1];p[2]-=ctr[2];});
+const NUM=[],BREAK=new Set();
+let idx=0;
+R.resnum_segments.forEach((sg,si)=>{
+ if(si>0)BREAK.add(idx-1);
+ for(let r=sg[0];r<=sg[1];r++){NUM[idx++]=r;}
+});
+document.getElementById("gapnote").textContent =
+ BREAK.size?("Dashed: "+BREAK.size+" chain break"+(BREAK.size>1?"s":"")):"";
+const inRanges=(r,rs)=>rs.some(x=>r>=x[0]&&r<=x[1]);
+const ss=P.map((_,i)=>inRanges(NUM[i],R.helices)?"H":inRanges(NUM[i],R.strands)?"E":"C");
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),
+ info=document.getElementById("info"),btn=document.getElementById("spin");
+let ax=-0.25,ay=0.4,spin=true,drag=false,lx=0,ly=0,W=0,H=0,proj=[],hot=-1;
+const ext=Math.max.apply(null,P.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))));
+function size(){const d=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;
+ cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ const cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+ const sc=Math.min(W,H)/(2.3*ext);
+ proj=P.map(p=>{const x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy;
+  return [W/2+x*sc,H/2-(p[1]*cx-z*sx)*sc,p[1]*sx+z*cx];});
+ const seg=[];for(let i=0;i<n-1;i++)seg.push(i);
+ seg.sort((a,b)=>(proj[a][2]+proj[a+1][2])-(proj[b][2]+proj[b+1][2]));
+ ctx.lineCap="round";
+ seg.forEach(i=>{const a=proj[i],b=proj[i+1],g=BREAK.has(i),
+  t=g?"C":(ss[i]===ss[i+1]?ss[i]:"C");
+  ctx.globalAlpha=Math.max(0.3,Math.min(1,0.7+(a[2]+b[2])/(4*ext)));
+  ctx.strokeStyle=COL[t];ctx.lineWidth=g?1.5:(t==="C"?2.2:5);
+  ctx.setLineDash(g?[4,5]:[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();});
+ ctx.setLineDash([]);ctx.globalAlpha=1;
+ if(hot>=0){const p=proj[hot];ctx.fillStyle=COL[ss[hot]];
+  ctx.beginPath();ctx.arc(p[0],p[1],6,0,6.2832);ctx.fill();}
+ ctx.fillStyle="#888780";ctx.font="12px system-ui,sans-serif";
+ ctx.fillText("N",proj[0][0]+8,proj[0][1]);
+ ctx.fillText("C",proj[n-1][0]+8,proj[n-1][1]);
+}
+function loop(){if(spin&&!drag){ay+=0.005;draw();}requestAnimationFrame(loop);}
+cv.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;ly=e.clientY;
+ cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";});
+cv.addEventListener("pointerup",()=>{drag=false;cv.style.cursor="grab";});
+cv.addEventListener("pointerleave",()=>{hot=-1;if(!spin)draw();});
+cv.addEventListener("pointermove",e=>{
+ if(drag){ay+=(e.clientX-lx)*0.01;ax+=(e.clientY-ly)*0.01;
+  lx=e.clientX;ly=e.clientY;draw();return;}
+ const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+ let best=-1,bd=110;
+ proj.forEach((p,i)=>{const d=(p[0]-mx)**2+(p[1]-my)**2;if(d<bd){bd=d;best=i;}});
+ if(best===hot)return;
+ hot=best;
+ if(hot<0){info.textContent="Drag to rotate. Hover a residue to identify it.";}
+ else{
+  const kind=ss[hot]==="H"?"alpha helix":ss[hot]==="E"?"beta strand":"loop";
+  let s=R.sequence[hot]+NUM[hot]+" in "+R.pdb_id;
+  if(R.uniprot_offset!==null&&R.uniprot_offset!==undefined)
+   s+=", "+(R.protein||"parent")+" residue "+(NUM[hot]+R.uniprot_offset);
+  info.textContent=s+", "+kind;
+ }
+ if(!spin)draw();
+});
+btn.addEventListener("click",()=>{spin=!spin;
+ btn.textContent=spin?"Pause rotation":"Resume rotation";});
+window.addEventListener("resize",()=>{size();draw();});
+size();draw();loop();
+</script></body></html>

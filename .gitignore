@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/*.pdb
+data/raw/*.cif
+.venv/
+
+# Local context, not published
+CLAUDE.md
+Structural-Biology-prompt.md

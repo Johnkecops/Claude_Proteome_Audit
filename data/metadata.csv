@@ -1,0 +1,5 @@
+pdb_id,protein,gene,uniprot,organism,method,resolution_angstrom,chain,modelled_residues,parent_range_start,parent_range_end
+1UJD,Piccolo PDZ domain,PCLO,Q9Y6V0,Homo sapiens,solution NMR,NA,A,117,766,869
+2DGJ,Ebh giant adhesin fragment,ebhA,Q931R6,Staphylococcus aureus Mu50,X-ray diffraction,2.35,A,246,756,1003
+7SA9,MUC16 SEA5 domain,MUC16,Q8WXI7,Homo sapiens,X-ray diffraction,1.69,A,122,12665,12857
+6YGN,Titin kinase region,TTN,Q8WZ42,Homo sapiens,X-ray diffraction,2.40,A,549,30596,31144

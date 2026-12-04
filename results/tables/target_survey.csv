@@ -1,0 +1,6 @@
+target,gene,organism,full_length_status,experimental_structure,best_entry,coverage_note
+Titin,TTN,Homo sapiens,no full-length structure,yes as fragments,6YGN,largest of 64 entries carrying Q8WZ42
+MUC16 CA125,MUC16,Homo sapiens,no full-length structure,yes as SEA domains and peptides,7SA9,tandem repeat region unsolved
+Kolossin A synthetase,kol,Photorhabdus laumondii,no structure,none found in PDB,none,RCSB full-text search returned zero entries
+Ebh giant adhesin,ebhA,Staphylococcus aureus,no full-length structure,yes as two fragments,2DGJ,second fragment 4KJM covers 3912-4037
+Piccolo,PCLO,Homo sapiens,no full-length structure,yes as one PDZ domain,1UJD,rat C2A domain 1RH8 not included
